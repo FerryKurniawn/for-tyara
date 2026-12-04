@@ -167,6 +167,22 @@
     }
   }
 </style>
+<style>
+  body.shown > svg { animation: none; }
+  .bloom, .sway { transform-box: fill-box; transform-origin: center; }
+  .bloom { transform: scale(0); }
+  body.shown .bloom { animation: pop-bloom 0.8s cubic-bezier(0.2, 1.6, 0.4, 1) calc(var(--i) * 0.18s) forwards; }
+  body.shown .sway { animation: sway 3s ease-in-out calc(var(--i) * -0.4s) infinite alternate; }
+  @keyframes pop-bloom { to { transform: scale(1); } }
+  @keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg) scale(1.04); } }
+  @media (prefers-reduced-motion: reduce) {
+    .bloom { transform: none; }
+    body.shown .bloom, body.shown .sway { animation: none; }
+  }
+  @media print {
+    .bloom, body.shown .bloom, body.shown .sway { transform: none; animation: none; }
+  }
+</style>
 <div id="gate" role="dialog" aria-label="A letter for Tyara">
   <div id="env" aria-hidden="true">
     <div class="back"></div>
@@ -366,7 +382,7 @@
     stroke-width="1.5"
     transform="rotate(30 465 625)"
   />
-  <ellipse
+  <g class="bloom" style="--i:0"><g class="sway"><ellipse
     cx="397"
     cy="220"
     rx="36"
@@ -561,7 +577,8 @@
     fill="none"
     stroke="#fff"
     stroke-width="3"
-  />
+  /></g></g>
+<g class="bloom" style="--i:1"><g class="sway">
   <ellipse
     cx="270"
     cy="273"
@@ -722,7 +739,8 @@
     stroke-width="1.5"
     transform="rotate(337.5 270 315)"
   />
-  <circle cx="270" cy="315" r="21" fill="#fab005" />
+  <circle cx="270" cy="315" r="21" fill="#fab005" /></g></g>
+<g class="bloom" style="--i:2"><g class="sway">
   <ellipse
     cx="525"
     cy="302"
@@ -752,7 +770,8 @@
     stroke="#00000040"
     stroke-width="1.5"
     transform="rotate(0 525 350)"
-  />
+  /></g></g>
+<g class="bloom" style="--i:3"><g class="sway">
   <ellipse
     cx="180"
     cy="417"
@@ -782,7 +801,8 @@
     stroke="#00000040"
     stroke-width="1.5"
     transform="rotate(0 180 465)"
-  />
+  /></g></g>
+<g class="bloom" style="--i:4"><g class="sway">
   <ellipse
     cx="335"
     cy="368"
@@ -943,7 +963,8 @@
     stroke-width="1.5"
     transform="rotate(337.5 335 410)"
   />
-  <circle cx="335" cy="410" r="27" fill="#7f4f24" />
+  <circle cx="335" cy="410" r="27" fill="#7f4f24" /></g></g>
+<g class="bloom" style="--i:5"><g class="sway">
   <ellipse
     cx="470"
     cy="380"
@@ -1139,7 +1160,8 @@
     fill="none"
     stroke="#fff"
     stroke-width="3"
-  />
+  /></g></g>
+<g class="bloom" style="--i:6"><g class="sway">
   <ellipse
     cx="610"
     cy="388"
@@ -1300,7 +1322,8 @@
     stroke-width="1.5"
     transform="rotate(337.5 610 430)"
   />
-  <circle cx="610" cy="430" r="21" fill="#fab005" />
+  <circle cx="610" cy="430" r="21" fill="#fab005" /></g></g>
+<g class="bloom" style="--i:7"><g class="sway">
   <ellipse
     cx="255"
     cy="480"
@@ -1496,7 +1519,8 @@
     fill="none"
     stroke="#fff"
     stroke-width="3"
-  />
+  /></g></g>
+<g class="bloom" style="--i:8"><g class="sway">
   <ellipse
     cx="400"
     cy="498"
@@ -1657,7 +1681,8 @@
     stroke-width="1.5"
     transform="rotate(337.5 400 540)"
   />
-  <circle cx="400" cy="540" r="21" fill="#fab005" />
+  <circle cx="400" cy="540" r="21" fill="#fab005" /></g></g>
+<g class="bloom" style="--i:9"><g class="sway">
   <ellipse
     cx="545"
     cy="483"
@@ -1818,7 +1843,8 @@
     stroke-width="1.5"
     transform="rotate(337.5 545 525)"
   />
-  <circle cx="545" cy="525" r="27" fill="#7f4f24" />
+  <circle cx="545" cy="525" r="27" fill="#7f4f24" /></g></g>
+
   <ellipse
     cx="173"
     cy="549"
